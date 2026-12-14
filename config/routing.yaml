@@ -1,0 +1,27 @@
+# Tier -> Telegram thread routing for Build 2 (push delivery).
+#
+# Thread IDs are loaded from environment variables (TELEGRAM_THREAD_*),
+# not from this file. This YAML is documentation of the routing map and
+# the digest cadence; the actual wiring is in app/src/routing.py and
+# app/src/main.py.
+
+routes:
+  CRITICAL:
+    thread_env: TELEGRAM_THREAD_CRITICAL
+    cadence: immediate     # one message per article, on triage
+  DAILY:
+    thread_env: TELEGRAM_THREAD_DAILY
+    cadence: daily_digest  # one batched digest per UTC day
+  WEEKLY:
+    thread_env: TELEGRAM_THREAD_WEEKLY
+    cadence: weekly_digest # one batched digest per UTC week (Monday)
+  SKIP:
+    cadence: none          # never sent
+
+# TELEGRAM_THREAD_DRILLS is wired in env but nothing routes to it in
+# Build 2 — reserved for a future skill-drill phase.
+
+schedule:
+  daily_flush_utc: "12:00"   # see TELEGRAM_DAILY_FLUSH_UTC
+  weekly_flush_day: "mon"    # see TELEGRAM_WEEKLY_FLUSH_DAY
+  weekly_flush_utc: "12:00"  # see TELEGRAM_WEEKLY_FLUSH_UTC

@@ -1,0 +1,122 @@
+# Keyword filter (Build 1 → Phase 2a). Case-insensitive substring match against
+# (title + body_excerpt). An article matching ANY entry below is kept and sent
+# to Haiku triage; non-matching articles are stored but not triaged.
+#
+# Schema: flat list under `match_any:`. The loader (config.load_keywords) reads
+# only this key. AND-pairs / exclusions / blocklist deferred to Phase 2b
+# (requires a filters.py code change).
+#
+# Phase 2a (2026-05-27): expand from 13 to 66 keywords (53 new). Filter-only change;
+# CRITICAL calibration (triage.py) is UNTOUCHED. Three category additions:
+# current TTPs, sector-generic (NO employer-named), regulatory.
+# Ambiguous bare terms (SWIFT, ACH, Fed) replaced with substring-safe compound
+# phrases per Step 1 review. Step 3 flood-check (replay vs current DB, 61
+# articles): DELTA=0, flood ratio 1.00x — zero impact on current 3-feed
+# corpus by design; staged for Phase 2 feed expansion.
+
+match_any:
+  # ────────────── Build 1 baseline (Phase 2b Fix 2: 2 root-form replacements) ──────────────
+  - Scattered Spider
+  - Lazarus
+  - RansomHub
+  - APT41
+  - APT38
+  - ransomware
+  # Phase 2b Fix 2 (2026-05-27): root-form replaces `exploited` to catch the
+  # whole family — exploit / exploited / exploits / exploiting / exploitation /
+  # exploitable. `exploited` previously matched `exploitation` only by accident
+  # via CISA boilerplate ("Known Exploited Vulnerabilities"); if CISA rephrased
+  # or an article used "active exploitation" only, the keyword would have missed.
+  # CAVEAT: `exploit` is the broader root — substring matches non-security uses
+  # ("exploitation"/"exploitative" in labor/policy contexts). Fine on curated
+  # security feeds (current corpus); audit for non-security noise when Phase 2
+  # adds broader feeds (see AUDIT.md rolling watch-list).
+  - exploit
+  - 0day
+  - zero-day
+  # Phase 2b Fix 2 (2026-05-27): root-form replaces `vulnerability` to catch
+  # vulnerable / vulnerability / vulnerabilities (singular + adjective + plural).
+  # Previously missed plural-only ICS advisories (Siemens / ABB / Universal
+  # Robots) — they use "contain multiple ... vulnerabilities" exclusively.
+  # `invulnerable` is the only theoretical non-related substring; rare in
+  # security writing and on-topic when it appears.
+  - vulnerab
+  - breach
+  - financial sector
+  - wire fraud
+
+  # ────────────── Phase 2a Category 1: Current TTPs ──────────────
+  # ClickFix / paste-and-run cluster — heavy 2026 initial-access vector
+  - ClickFix
+  - ClearFake
+  - ClickFake
+  - paste-and-run
+  - fake CAPTCHA
+  # Identity / MFA / AiTM social-engineering vectors
+  - consent phishing
+  - OAuth phishing
+  - MFA fatigue
+  - push bombing             # CISA's term; "MFA bombing" is a synonym, covered by the two above
+  - Tycoon2FA
+  - AiTM                     # 4-char acronym; substring "aitm" is not present in common English words
+  - adversary-in-the-middle  # hyphenated form
+  - adversary in the middle  # un-hyphenated variant — articles spell it both ways
+  - EvilProxy
+  # Delivery / search-engine vectors
+  - SEO poisoning
+  - malvertising
+  # Voice / deepfake social-engineering
+  - deepfake
+  - vishing
+  # Living-off-the-land (Volt Typhoon era and similar)
+  - living off the land
+  - LOLBin                   # matches LOLBin and LOLBins (substring)
+
+  # ────────────── Phase 2a Category 2: Sector-generic ──────────────
+  # NO employer-named terms — sector-generic only.
+  # Tier-1 / money-center peer-bank events
+  - tier-1 bank
+  - money center bank        # Fed's published spelling (no hyphen) — dominant in regulatory writing
+  - money-center bank        # hyphenated variant — appears in security writing
+  - major US bank            # natural in breach headlines ("a major US bank disclosed...")
+  - bank breach              # broad; tolerable on current CISA/DFIR feeds; revisit at Phase 2 feed expansion
+  - bank cyberattack
+  # Payments / fraud infrastructure
+  - payment processor
+  - payment fraud            # broader than wire fraud (already in existing 13)
+  - BIN attack               # card-fraud term — narrow but specific
+  # SWIFT — bare "SWIFT" replaced with compounds per Step 1
+  - SWIFT network
+  - SWIFT fraud
+  # ACH — bare "ACH" replaced with compounds per Step 1
+  - ACH fraud
+  - Automated Clearing House
+  # Fed payment infra (FedNow already a multi-char compound; bare "Fed" excluded)
+  - FedNow
+  # Custodian / dealer — reach items; Step 3 flood-check confirmed 0 yield on current 3-feed corpus, expected to land when broader feeds added in Phase 2
+  - custodian bank
+  - primary dealer
+
+  # ────────────── Phase 2a Category 3: Regulatory / policy ──────────────
+  # CISA / FBI joint products
+  - CISA advisory
+  - CISA Emergency Directive       # explicit B1.5 CRITICAL criterion; absent from Build 1 keywords until now
+  - Binding Operational Directive  # general BOD form
+  - BOD 22-01                      # KEV-related BOD; specific named directive
+  - joint cybersecurity advisory   # CISA/FBI/NSA format (more precise than bare "joint advisory")
+  - FBI flash
+  # Treasury / OFAC
+  - Treasury OFAC
+  - OFAC sanctions
+  # Banking regulators (bare "Federal Reserve" excluded — too broad, monetary-policy noise risk)
+  - OCC bulletin
+  - Fed SR letter                  # Fed Supervision & Regulation letters
+  - SR 11-7                        # landmark model-risk-management letter, specifically named
+  # SEC disclosure (post-2023 cyber-incident rule)
+  - Item 1.05                      # actual SEC line item for cyber disclosure on Form 8-K
+  - Form 8-K
+  - cyber incident disclosure
+  # Examination / industry-standard frameworks
+  - FFIEC
+  - NYDFS Part 500
+  - CRI Profile                    # Cyber Risk Institute profile

@@ -1,0 +1,31 @@
+{
+    "query_status": "ok",
+    "data": [
+        {
+            "id": "1819954",
+            "ioc": "156.234.211.156:7661",
+            "threat_type": "botnet_cc",
+            "threat_type_desc": "Indicator that identifies a botnet command&control server (C&C)",
+            "ioc_type": "ip:port",
+            "ioc_type_desc": "ip:port combination that is used for botnet Command&control (C&C)",
+            "malware": "win.cobalt_strike",
+            "malware_printable": "Cobalt Strike",
+            "malware_alias": "Agentemis,BEACON,CobaltStrike,cobeacon",
+            "malware_malpedia": "https:\/\/malpedia.caad.fkie.fraunhofer.de\/details\/win.cobalt_strike",
+            "confidence_level": 50,
+            "is_compromised": false,
+            "first_seen": "2026-05-30 07:04:47 UTC",
+            "last_seen": null,
+            "reference": null,
+            "reporter": "sojubear",
+            "sightings": 1,
+            "tags": [
+                "138195",
+                "c2",
+                "censys",
+                "Cobalt Strike"
+            ],
+            "malware_samples": []
+        }
+    ]
+}

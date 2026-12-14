@@ -1,0 +1,26 @@
+services:
+  threatintel:
+    container_name: threatintel
+    image: threatintel:build1
+    build:
+      context: ./app
+      network: host
+      args:
+        UID: "1000"
+        GID: "1000"
+    user: "1000:1000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+    network_mode: host
+    mem_limit: 512m
+    cpuset: "0"
+    cpu_shares: 512
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped

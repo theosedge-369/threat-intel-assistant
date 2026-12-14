@@ -1,0 +1,38 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Phase 0+ runtime data (regenerable from public feeds)
+data/*
+!data/.gitkeep
+
+# SQLite (Phase 1+)
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# Python build / virtualenvs
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.uv/
+venv/
+env/
+node_modules/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Throwaway experiments
+scratch/*
+!scratch/.gitkeep
+
+# Transient audit artifacts (not committed)
+audit-bundle/

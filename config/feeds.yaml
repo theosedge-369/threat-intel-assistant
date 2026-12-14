@@ -1,0 +1,32 @@
+# RSS / catalog feeds polled by the Build 1 ingestion job.
+# Each feed: name, url, source_tier (high/medium/low), format (rss/json),
+# and (Phase 2b) gate_on_keyword (bool, default true).
+# The `format` field distinguishes RSS/Atom feeds (parsed with feedparser)
+# from the CISA KEV JSON catalog (parsed as JSON). See AUDIT.md deviation D3.
+#
+# Phase 2b (2026-05-27): the 3 current feeds are curated / low-volume / high-
+# trust — every new article goes to triage; the keyword filter still runs and
+# records `_matched_keywords` for observability but never DROPS a non-match.
+# `gate_on_keyword: true` (the default for any future feed that omits the
+# field) preserves the conservative drop-on-no-match behavior — for Phase 2's
+# broader feed expansion (vendor blogs, aggregators) where keyword gating
+# bounds Haiku spend.
+
+feeds:
+  - name: CISA Cybersecurity Advisories
+    url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+    source_tier: high
+    format: rss
+    gate_on_keyword: false
+
+  - name: CISA Known Exploited Vulnerabilities catalog
+    url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    source_tier: high
+    format: json
+    gate_on_keyword: false
+
+  - name: The DFIR Report
+    url: https://thedfirreport.com/feed/
+    source_tier: high
+    format: rss
+    gate_on_keyword: false

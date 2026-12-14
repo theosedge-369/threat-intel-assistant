@@ -1,0 +1,28 @@
+{
+    "query_status": "ok",
+    "md5_hash": "9d6473368deeda070777c00e02dff228",
+    "sha256_hash": "752d63d3590cfb8e419662bf8984e4b2d690d30848437220b3bc631ee1808a89",
+    "file_type": "elf",
+    "file_size": "368640",
+    "signature": null,
+    "firstseen": "2026-05-30 17:06:28",
+    "lastseen": null,
+    "url_count": "1",
+    "urlhaus_download": "https:\/\/urlhaus-api.abuse.ch\/v1\/download\/752d63d3590cfb8e419662bf8984e4b2d690d30848437220b3bc631ee1808a89\/",
+    "virustotal": null,
+    "imphash": null,
+    "ssdeep": "6144:1l06Ovd\/Vd9i\/sbQuZRunyBCLw7qEMg06FfyCamgdkQgQZ1rlE:HyF\/VdQUbzZ5BCL0qU0cxt4r6",
+    "tlsh": "T13C743A43A4E650FCC1EEC03046AB15377AB5B46911387F3F66A1EFB22A23F60661DB",
+    "magika": "elf",
+    "urls": [
+        {
+            "url_id": "3855915",
+            "url": "http:\/\/92.42.100.131\/x86_64",
+            "url_status": "online",
+            "urlhaus_reference": "https:\/\/urlhaus.abuse.ch\/url\/3855915\/",
+            "filename": null,
+            "firstseen": "2026-05-30",
+            "lastseen": null
+        }
+    ]
+}
