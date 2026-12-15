@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    env:
+      CONFIG_DIR: ../config
+      DATA_DIR: ${{ github.workspace }}/ci-data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          mkdir -p "$DATA_DIR"
+          python -m pip install --upgrade pip
+          pip install anthropic httpx feedparser "apscheduler<4" pydantic pyyaml trafilatura lxml_html_clean pytest
+      - name: Run tests
+        run: python -m pytest -q

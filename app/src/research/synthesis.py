@@ -2,7 +2,7 @@
 
 ONE Opus call per /research run, after all (capped) gathering is done — no
 agentic loop. The model only synthesizes from gathered OSINT; it never decides
-the next lookup. Three guarantees the consultation demanded:
+the next lookup. Three guarantees:
 
   - cost is bounded in code: max_tokens is sized to the remaining budget so a
     single call cannot exceed the cap (not just post-hoc accounting);

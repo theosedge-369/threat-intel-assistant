@@ -95,7 +95,7 @@ def test_load_feeds_mixed_explicit_and_default(tmp_path):
 def test_shipped_feeds_yaml_all_three_ungated():
     """The 3 curated/low-volume feeds in the shipped feeds.yaml are
     deliberately ungated under Phase 2b. If this test ever fails, a
-    feed was reconfigured — confirm intent against AUDIT.md Phase 2b."""
+    feed was reconfigured — confirm that was intended."""
     feeds = config.load_feeds()
     by_name = {f.name: f for f in feeds}
     expected_ungated = {

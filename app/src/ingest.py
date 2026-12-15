@@ -4,7 +4,7 @@ Fetches each configured feed over HTTP (httpx, custom User-Agent,
 15s timeout, exponential-backoff retry) and parses it into a uniform
 list of article dicts. Two parsers: RSS/Atom via feedparser, and the
 CISA KEV JSON catalog via a dedicated JSON path (windowed to recently
-added entries — see AUDIT.md deviation D3).
+added entries, since the full catalog is large).
 
 Article dict shape:
     url, url_hash, title, body_excerpt, source, fetched_at, dedup_signature

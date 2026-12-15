@@ -2,7 +2,7 @@
 # Each feed: name, url, source_tier (high/medium/low), format (rss/json),
 # and (Phase 2b) gate_on_keyword (bool, default true).
 # The `format` field distinguishes RSS/Atom feeds (parsed with feedparser)
-# from the CISA KEV JSON catalog (parsed as JSON). See AUDIT.md deviation D3.
+# from the CISA KEV JSON catalog (parsed as JSON).
 #
 # Phase 2b (2026-05-27): the 3 current feeds are curated / low-volume / high-
 # trust — every new article goes to triage; the keyword filter still runs and

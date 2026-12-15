@@ -1,4 +1,6 @@
-# threatintel
+# Threat intel assistant
+
+[![tests](https://github.com/theosedge-369/threat-intel-assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/theosedge-369/threat-intel-assistant/actions/workflows/tests.yml)
 
 A personal threat intelligence assistant that runs at home in one small Docker container. It reads public security feeds, throws away the noise, asks an AI model to rate what is left, and sends me a short brief on Telegram. A second part looks up an indicator (an IP, domain, URL or file hash) on demand and writes a short research report.
 
@@ -33,13 +35,15 @@ docker compose up -d --build
 docker compose logs -f threatintel
 ```
 
-Local dry run and tests (all network calls are mocked):
+Local dry run and tests (all network calls in the tests are mocked):
 
 ```bash
 cd app
 CONFIG_DIR=../config DATA_DIR=../data python dryrun.py
-python -m pytest -q
+CONFIG_DIR=../config DATA_DIR=../data python -m pytest -q
 ```
+
+The 181 tests also run on GitHub on every push.
 
 A one-off research lookup from the command line:
 
@@ -48,15 +52,56 @@ cd app
 python -m src.research.engine <ip|domain|url|hash>
 ```
 
+## Sample output
+
+A `/research` lookup on `156.234.211.156`, a Cobalt Strike command-and-control server listed on ThreatFox. This run used the repo's recorded abuse.ch responses and had its AI budget set to $0, so it also shows the spend cap at work: the model was never called, and the report still carries the evidence. The full file is in [`docs/sample-research-report.md`](docs/sample-research-report.md).
+
+````markdown
+- **Status:** CAPPED
+- **Sources queried:** threatfox, urlhaus, feodo
+- **Sources with data:** threatfox
+- **Synthesis cost:** $0.0000
+
+## Analyst brief
+
+> _Note: Run budget too low for synthesis; gathered evidence only._
+
+## Evidence appendix (raw OSINT summaries)
+
+### threatfox — FOUND
+```json
+{
+  "status": "ok",
+  "count": 1,
+  "iocs": [
+    {
+      "ioc": "156.234.211.156:7661",
+      "ioc_type": "ip:port",
+      "threat_type": "botnet_cc",
+      "malware": "Cobalt Strike",
+      "confidence_level": 50,
+      "first_seen": "2026-05-30 07:04:47 UTC",
+      "tags": ["138195", "c2", "censys", "Cobalt Strike"]
+    }
+  ]
+}
+```
+
+### urlhaus — no results
+
+### feodo — no results
+````
+
+When the budget allows, the "Analyst brief" section holds a short cited write-up from the model in place of the note.
+
 ## Layout
 
 - `app/src/` – the pipeline: `ingest`, `filters`, `triage`, `pipeline`, `routing`, `telegram`, `db`, `main`
 - `app/src/research/` – the on-demand research engine and its feed connectors
-- `app/tests/` – pytest suite with recorded feed responses as fixtures
+- `app/tests/` – pytest suite (181 tests) with recorded feed responses as fixtures
+- `docs/` – sample output
 - `config/` – feeds, keywords, routing map and analyst context
 - `docker-compose.yml`, `app/Dockerfile` – container setup
-
-Code comments mention design and audit notes that I keep private. They aren't needed to run the project.
 
 ## Built with
 

@@ -87,7 +87,7 @@ TELEGRAM_WEEKLY_FLUSH_UTC = os.environ.get("TELEGRAM_WEEKLY_FLUSH_UTC", "12:00")
 TELEGRAM_API_BASE = "https://api.telegram.org"
 
 
-# --- Phase R: Research Engine (separate subsystem; see CLAUDE.md ## Research Engine) ---
+# --- Phase R: Research Engine (separate subsystem) ---
 # Separate DB + separate Anthropic key from the push pipeline: a research bug
 # must not be able to corrupt or starve the push bot (the core product).
 RESEARCH_DB_PATH = DATA_DIR / "research.db"
@@ -111,7 +111,7 @@ RESEARCH_LISTENER_ENABLED = (
     in ("true", "1", "yes")
 )
 
-# Cost & rate caps — enforced in code, not prompt (see CLAUDE.md ## Research Engine).
+# Cost & rate caps — enforced in code, not prompt.
 MAX_RESEARCH_RUN_USD = float(os.environ.get("MAX_RESEARCH_RUN_USD", "0.25"))
 MAX_RESEARCH_API_CALLS = int(os.environ.get("MAX_RESEARCH_API_CALLS", "30"))
 MAX_RESEARCH_DAILY_USD = float(os.environ.get("MAX_RESEARCH_DAILY_USD", "2.00"))

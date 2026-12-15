@@ -8,8 +8,8 @@ their live form.
 
 If nothing matches, the input is REFUSED (``ok=False``) with an
 operator-facing reason. It is NEVER handed to the LLM as free text to
-"summarize from training data" — that would be an ungrounded-chatbot answer,
-exactly the failure mode the consultation flagged (see AUDIT.md Phase R).
+"summarize from training data" — that would be an ungrounded-chatbot answer
+with no evidence behind it.
 
 Precedence (matches the spec table; explicit ``family:``/``actor:`` prefixes
 are evaluated first because an explicit prefix is meant to force the type):

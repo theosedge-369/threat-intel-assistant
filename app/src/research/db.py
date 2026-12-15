@@ -1,7 +1,7 @@
 """SQLite storage for the Research Engine (Phase R).
 
-A SEPARATE database file from the push pipeline's ``threatintel.db`` — see
-CLAUDE.md ``## Research Engine`` (subsystem isolation). WAL mode is enabled so
+A SEPARATE database file from the push pipeline's ``threatintel.db``, so the
+two subsystems stay isolated. WAL mode is enabled so
 the listener's daemon thread and an ephemeral CLI run can read/write
 concurrently without blocking. All DDL is idempotent (``IF NOT EXISTS``), so
 ``init_db`` is safe on every startup, matching the push ``db.py`` pattern.

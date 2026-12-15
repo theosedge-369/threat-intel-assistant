@@ -1,8 +1,7 @@
 """Telegram inbound listener for the Research Engine (Phase R).
 
 This is the ONLY inbound surface in the project. It is an OUTBOUND
-`getUpdates` long-poll (no port, no listener, no server — CLAUDE.md
-## Research Engine). It runs in a supervised daemon thread alongside the push
+`getUpdates` long-poll (no port, no listener, no server). It runs in a supervised daemon thread alongside the push
 pipeline's BlockingScheduler; the push scheduler keeps the main thread so a
 push death (not a research death) triggers `restart: unless-stopped`.
 

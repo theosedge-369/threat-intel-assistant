@@ -8,10 +8,9 @@ processing of any kind happens *here*.
 Inbound `/research` commands are NOT handled in this module. They are
 read by a separate module — `src.research.telegram_listener` — via an
 outbound `getUpdates` long-poll, behind a code-level allowed-user/chat/
-thread filter. That was the design-level decision the Application
-invariants required; it is recorded as resolved in CLAUDE.md (see hard
-rule #5 clarification and `## Research Engine`). This module remains the
-push pipeline's outbound notifier and stays free of any inbound logic.
+thread filter. Keeping inbound handling out of this module was a deliberate
+design decision. This module remains the push pipeline's outbound notifier
+and stays free of any inbound logic.
 
 The bot token is never logged. All log lines that include exception
 text are routed through _scrub, which replaces the token with a
@@ -213,7 +212,7 @@ class TelegramNotifier:
         """Upload a file (e.g. a research report .md) as a Telegram document.
 
         Outbound multipart/form-data — no port, no server (Phase R delivery
-        path; CLAUDE.md ## Research Engine). Caption is capped at Telegram's
+        path). Caption is capped at Telegram's
         1024-char document-caption limit (NOT the 4096 message limit). Same
         token-scrub, throttle, and retry-once-on-429 discipline as send().
         Returns True on success / dry_run; False on failure (caller logs;

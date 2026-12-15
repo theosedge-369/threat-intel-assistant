@@ -30,7 +30,7 @@ match_any:
   # CAVEAT: `exploit` is the broader root — substring matches non-security uses
   # ("exploitation"/"exploitative" in labor/policy contexts). Fine on curated
   # security feeds (current corpus); audit for non-security noise when Phase 2
-  # adds broader feeds (see AUDIT.md rolling watch-list).
+  # adds broader feeds.
   - exploit
   - 0day
   - zero-day

@@ -1,6 +1,6 @@
 """Persistent daily-spend ledger for the Research Engine (Phase R).
 
-The consultation flagged that the push bot's MAX_DAILY_USD was never enforced
+A design review found that the push bot's MAX_DAILY_USD was never enforced
 in code — only MAX_RUN_USD, in-memory, per run. So this is net-new: a
 transactional, cross-run, cross-restart ledger keyed by UTC date. It is the
 SOURCE OF TRUTH for daily spend, not an in-memory counter.

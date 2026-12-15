@@ -5,7 +5,7 @@ Writes a self-contained report to
 synthesis body + an evidence appendix (compact per-source summaries), so the
 report stands alone even when synthesis is sparse or unavailable. Delivery to
 Telegram is via sendDocument (Checkpoint F); there is no web server and no
-link (CLAUDE.md ## Research Engine).
+link.
 """
 from __future__ import annotations
 
